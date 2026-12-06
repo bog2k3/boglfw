@@ -11,7 +11,7 @@ OPTION(WITH_BOX2D "Build with Box2D support" ON)
 project(boglfw)
 
 # Set the output folder where your program will be created
-set(CMAKE_BINARY_DIR ${CMAKE_SOURCE_DIR}/build)
+set(CMAKE_BINARY_DIR ${CMAKE_CURRENT_SOURCE_DIR}/build)
 set(LIBRARY_OUTPUT_PATH ${CMAKE_BINARY_DIR}/dist/lib)
 
 # The following folder will be included
@@ -28,7 +28,7 @@ file(GLOB_RECURSE sources	include/*.h)
 file(GLOB_RECURSE sources 	src/*.cpp)
 file(GLOB_RECURSE data		data/*.*)
 
-list(REMOVE_ITEM sources ${CMAKE_SOURCE_DIR}/src/main.cpp)
+list(REMOVE_ITEM sources ${CMAKE_CURRENT_SOURCE_DIR}/src/main.cpp)
 
 add_library(boglfw ${sources} ${data})
 
@@ -56,18 +56,17 @@ endif()
 set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -DDEBUG")
 
 INSTALL (
-	DIRECTORY ${CMAKE_SOURCE_DIR}/include/
+	DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/include/
 	DESTINATION ${CMAKE_BINARY_DIR}/dist/include/
 	FILES_MATCHING PATTERN "*.h"
 )
 INSTALL (
-	DIRECTORY ${CMAKE_SOURCE_DIR}/data/
+	DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/data/
 	DESTINATION ${CMAKE_BINARY_DIR}/dist/data/
 	FILES_MATCHING PATTERN "*.*"
 )
 INSTALL (
-	FILES ${CMAKE_SOURCE_DIR}/src/main.cpp
-		  ${CMAKE_SOURCE_DIR}/fw-version
-		  ${CMAKE_SOURCE_DIR}/client.cmake.txt
+	FILES ${CMAKE_CURRENT_SOURCE_DIR}/src/main.cpp
+		  ${CMAKE_CURRENT_SOURCE_DIR}/client.cmake.txt
 	DESTINATION ${CMAKE_BINARY_DIR}/dist/
 )
