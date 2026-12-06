@@ -180,6 +180,8 @@ void GLText::print(const std::string &text, glm::vec2 pos, int size, glm::vec3 c
 }
 
 void GLText::print(const std::string &text, glm::vec2 pos, int size, glm::vec4 const& color) {
+	if (text.length() == 0)
+		return;
 	unsigned int length = text.length();
 	float xSize = size*cellRatio_;
 	glm::vec4 altColor = color;
