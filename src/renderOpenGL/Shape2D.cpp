@@ -19,8 +19,7 @@
 #include <glm/mat4x4.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
-#define GLEW_NO_GLU
-#include <GL/glew.h>
+#include <glad/gl.h>
 #include <stdexcept>
 
 static Shape2D* instance = nullptr;
@@ -94,14 +93,18 @@ void Shape2D::flush() {
 	PERF_MARKER_FUNC;
 
 	// populate device buffers
-	glBindBuffer(GL_ARRAY_BUFFER, lineVBO_);
-	glBufferData(GL_ARRAY_BUFFER, sizeof(s_lineVertex) * lineBuffer_.size(), &lineBuffer_[0], GL_DYNAMIC_DRAW);
-	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, lineIBO_);
-	glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(lineIndices_[0]) * lineIndices_.size(), &lineIndices_[0], GL_DYNAMIC_DRAW);
-	glBindBuffer(GL_ARRAY_BUFFER, triangleVBO_);
-	glBufferData(GL_ARRAY_BUFFER, sizeof(s_lineVertex) * triangleBuffer_.size(), &triangleBuffer_[0], GL_DYNAMIC_DRAW);
-	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, triangleIBO_);
-	glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(triangleIndices_[0]) * triangleIndices_.size(), &triangleIndices_[0], GL_DYNAMIC_DRAW);
+	if (lineBuffer_.size() > 0) {
+		glBindBuffer(GL_ARRAY_BUFFER, lineVBO_);
+		glBufferData(GL_ARRAY_BUFFER, sizeof(s_lineVertex) * lineBuffer_.size(), &lineBuffer_[0], GL_DYNAMIC_DRAW);
+		glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, lineIBO_);
+		glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(lineIndices_[0]) * lineIndices_.size(), &lineIndices_[0], GL_DYNAMIC_DRAW);
+	}
+	if (triangleBuffer_.size() > 0) {
+		glBindBuffer(GL_ARRAY_BUFFER, triangleVBO_);
+		glBufferData(GL_ARRAY_BUFFER, sizeof(s_lineVertex) * triangleBuffer_.size(), &triangleBuffer_[0], GL_DYNAMIC_DRAW);
+		glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, triangleIBO_);
+		glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(triangleIndices_[0]) * triangleIndices_.size(), &triangleIndices_[0], GL_DYNAMIC_DRAW);
+	}
 	glBindBuffer(GL_ARRAY_BUFFER, 0);
 
 	glUseProgram(shaderProgram_);

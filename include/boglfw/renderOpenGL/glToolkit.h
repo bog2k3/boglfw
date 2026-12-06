@@ -3,9 +3,8 @@
 
 #include <boglfw/utils/assert.h>
 
-#define GLEW_NO_GLU
-#include <GL/glew.h>
 #include <glm/vec4.hpp>
+#include <glad/gl.h>
 
 #include <functional>
 

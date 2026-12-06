@@ -18,9 +18,7 @@
 
 #include <glm/gtc/type_ptr.hpp>
 
-#include <GL/glew.h>
-#include <GL/gl.h>
-
+#include <glad/gl.h>
 
 static MeshRenderer* instance = nullptr;
 

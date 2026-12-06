@@ -3,7 +3,7 @@
 
 #include <boglfw/utils/assert.h>
 
-#include <GL/glew.h>
+#include <glad/gl.h>
 
 // Describes a framebuffer's parameters.
 // depending on multisamples parameter, the behaviour is slightly different:

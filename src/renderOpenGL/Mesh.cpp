@@ -7,7 +7,7 @@
 
 #include <boglfw/renderOpenGL/Mesh.h>
 
-#include <GL/glew.h>
+#include <glad/gl.h>
 
 Mesh::Mesh() {
 	unsigned bufs[2];

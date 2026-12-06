@@ -17,7 +17,8 @@
 
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
-#include <GL/glew.h>
+
+#include <glad/gl.h>
 
 #include <vector>
 #include <map>

@@ -8,7 +8,7 @@
 #include <boglfw/renderOpenGL/TextureLoader.h>
 #include <boglfw/utils/log.h>
 
-#include <GL/glew.h>
+#include <glad/gl.h>
 #include <png.h>
 #include <memory.h>
 #include <stdio.h>

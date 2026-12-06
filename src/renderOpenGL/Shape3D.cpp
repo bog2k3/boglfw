@@ -18,8 +18,8 @@
 #include <glm/gtx/rotate_vector.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
-#define GLEW_NO_GLU
-#include <GL/glew.h>
+#include <glad/gl.h>
+
 #include <stdexcept>
 
 static Shape3D* instance = nullptr;

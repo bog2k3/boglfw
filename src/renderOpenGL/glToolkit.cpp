@@ -64,17 +64,16 @@ bool gltGetSuperSampleInfo(SSDescriptor& outDesc) {
 	return true;
 }
 
-static bool initGLEW() {
-	glewExperimental = GL_TRUE;
-	if (int glewError = glewInit() != GLEW_OK) {
-		cerr << "FAILED glewInit" << endl;
-		cerr << "\"" << glewGetErrorString(glewError) << "\"" << endl;
+static bool initGL() {
+	if (!gladLoadGL(glfwGetProcAddress)) {
+		cerr << "FAILED gladLoadGL()" << endl;
+		cerr << glad_glGetError() << endl;
 		return false;
 	}
 
 	glEnable(GL_DEPTH_TEST);
 	glDepthFunc(GL_LEQUAL);
-	checkGLError("init GLEW");
+	checkGLError("init GLad");
 	return true;
 }
 
@@ -211,6 +210,7 @@ static void setupSSFramebuffer(SSDescriptor descriptor) {
 // initializes GLFW, openGL an' all
 bool gltInitGLFW(GLFW_Init_Config cfg) {
 	// initialize GLFW and set-up window an' all:
+	// glfwInitHint(GLFW_PLATFORM, GLFW_PLATFORM_WAYLAND);
 	if (!glfwInit()) {
 		cerr << "FAILED glfwInit" << endl;
 		return false;
@@ -229,14 +229,18 @@ bool gltInitGLFW(GLFW_Init_Config cfg) {
 		glfwWindowHint(GLFW_STENCIL_BITS, cfg.stencilBufferBits);
 	}
 
+	printf("GLFW platform: %s\n",
+    glfwGetPlatform() == GLFW_PLATFORM_WAYLAND ? "Wayland" :
+    glfwGetPlatform() == GLFW_PLATFORM_X11 ? "X11" : "Other");
+
 	window = glfwCreateWindow(cfg.windowWidth, cfg.windowHeight, cfg.windowTitle, NULL, NULL);
 	if (!window) {
 		cerr << "FAILED creating window" << endl;
 		return false;
 	}
 	glfwMakeContextCurrent(window);
-	if (checkGLError("glfwMakeContextCurrent"))
-		return false;
+	// if (checkGLError("glfwMakeContextCurrent"))
+	// 	return false;
 
 	// 0 to disable vsync, 1 to enable it
 	glfwSwapInterval(cfg.enableVSync ? 1 : 0);
@@ -244,7 +248,7 @@ bool gltInitGLFW(GLFW_Init_Config cfg) {
 	windowW = cfg.windowWidth;
 	windowH = cfg.windowHeight;
 
-	if (!initGLEW())
+	if (!initGL())
 		return false;
 		
 	if (cfg.enableSuperSampling) {
@@ -372,7 +376,7 @@ bool gltInitSDL(SDL_Window* window) {
 	if (checkSDLError("SDL_GL_MakeCurrent"))
 		return false;
 	boundToSDL = true;
-	return initGLEW();
+	return initGL();
 }
 
 bool gltInitSDLSupersampled(SDL_Window* window, SSDescriptor descriptor) {

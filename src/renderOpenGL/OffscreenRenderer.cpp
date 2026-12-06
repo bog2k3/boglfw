@@ -4,7 +4,7 @@
 #include <boglfw/renderOpenGL/glToolkit.h>
 #include <boglfw/renderOpenGL/RenderContext.h>
 
-#include <GL/glew.h>
+#include <glad/gl.h>
 
 #include <stdexcept>
 

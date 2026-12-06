@@ -3,7 +3,7 @@
 
 #include <boglfw/utils/assert.h>
 
-#include <GL/glew.h>
+#include <glad/gl.h>
 
 UniformPackProxy::UniformPackProxy(std::shared_ptr<UniformPack> pack)
 	: pack_(pack)

@@ -5,7 +5,7 @@
 
 #include <glm/gtc/type_ptr.hpp>
 
-#include <GL/glew.h>
+#include <glad/gl.h>
 
 unsigned UniformPack::addUniform(UniformDescriptor desc) {
 	if (desc.arrayLength == 0)

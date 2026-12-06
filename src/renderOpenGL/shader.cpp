@@ -2,7 +2,7 @@
 #include <boglfw/renderOpenGL/glToolkit.h>
 #include <boglfw/utils/log.h>
 
-#include <GL/glew.h>
+#include <glad/gl.h>
 
 #include <fstream>
 #include <iostream>

@@ -99,6 +99,9 @@ PictureDraw::~PictureDraw() {
 
 void PictureDraw::flush() {
 	PERF_MARKER_FUNC;
+	if (verts_.empty()) {
+		return;
+	}
 
 	// populate device buffers
 	glBindBuffer(GL_ARRAY_BUFFER, pRenderData->VBO);
