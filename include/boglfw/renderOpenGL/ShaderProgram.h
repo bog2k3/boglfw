@@ -6,6 +6,7 @@
 #include <memory>
 #include <vector>
 #include <map>
+#include <string>
 
 class UniformPack;
 class UniformPackProxy;

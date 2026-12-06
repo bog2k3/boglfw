@@ -15,6 +15,7 @@
 #include <stdexcept>
 #include <memory.h>
 #include <fstream>
+#include <cstdint>
 
 class BinaryStream {
 public:

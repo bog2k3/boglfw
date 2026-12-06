@@ -8,6 +8,8 @@
 #ifndef SERIALIZATION_BIGFILE_V1_H_
 #define SERIALIZATION_BIGFILE_V1_H_
 
+#include <cstdint>
+
 struct bigFile_tableHeader_v1 {
 	uint32_t tableSize;
 	uint32_t numEntries;

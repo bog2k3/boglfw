@@ -17,6 +17,7 @@
 #include <set>
 #include <type_traits>
 #include <functional>
+#include <string>
 
 class SignalDataSource;
 class RenderContext;

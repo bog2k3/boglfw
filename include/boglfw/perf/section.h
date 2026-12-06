@@ -12,6 +12,8 @@
 #include <vector>
 #include <memory>
 #include <numeric>
+#include <cstdint>
+#include <string>
 
 namespace perf {
 
