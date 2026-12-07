@@ -119,7 +119,7 @@ void Shaders::loadFragmentShader(const char* path, shaderCallback cb) {
 	cb(id);
 }
 
-void printProgramInfoLog(int programID) {
+void Shaders::printProgramInfoLog(int programID) {
 	int InfoLogLength;
 	glGetProgramiv(programID, GL_INFO_LOG_LENGTH, &InfoLogLength);
 	if (InfoLogLength > 0) {
@@ -221,15 +221,6 @@ unsigned Shaders::linkProgram(unsigned vertexShaderID, unsigned fragmentShaderID
 		return 0;
 	} else {
 		LOGNP("OK\n");
-		// validate program
-		glValidateProgram(programID);
-		int validResult;
-		glGetProgramiv(programID, GL_VALIDATE_STATUS, &validResult);
-		if (validResult != GL_TRUE) {
-			ERROR("Shader program validation failed!");
-			printProgramInfoLog(programID);
-			return 0;
-		}
 	}
 	checkGLError("link program");
 

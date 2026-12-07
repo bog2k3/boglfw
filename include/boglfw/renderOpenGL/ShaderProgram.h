@@ -79,6 +79,8 @@ protected:
 
 	void onProgramLinked(unsigned programId);
 
+	void validateProgram();
+
 #ifdef DEBUG
 	std::string vertPath_;
 	std::string fragPath_;

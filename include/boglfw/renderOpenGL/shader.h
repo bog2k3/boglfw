@@ -23,6 +23,7 @@ public:
 			const char* fragment_file_path, programCallback cb);
 	static unsigned createAndCompileShader(std::string const &code, unsigned shaderType);
 	static unsigned linkProgram(unsigned vertexShader, unsigned fragmentShader, unsigned geomShader=0);
+	static void printProgramInfoLog(int programID);
 
 	// deletes the openGL program and its metadata and stops sending the associated callback when reloading shaders.
 	static void deleteProgram(unsigned programId);

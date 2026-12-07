@@ -79,6 +79,18 @@ void ShaderProgram::begin() {
 	glUseProgram(programId_);
 	for (auto &pack : uniformPackProxies_)
 		pack.pushValues();
+
+	validateProgram();
+}
+
+void ShaderProgram::validateProgram() {
+	glValidateProgram(programId_);
+	int validResult;
+	glGetProgramiv(programId_, GL_VALIDATE_STATUS, &validResult);
+	if (validResult != GL_TRUE) {
+		ERROR("Shader program validation failed!");
+		Shaders::printProgramInfoLog(programId_);
+	}
 }
 
 // resets the openGL state after you finished rendering with this program.
